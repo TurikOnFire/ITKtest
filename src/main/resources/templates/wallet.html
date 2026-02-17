@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Wallet</title>
+</head>
+<body>
+<h1>Кошелек [[${walletId}]]</h1>
+<p>Баланс: [[${balance}]]</p>
+
+<form th:action="@{'/wallets/' + ${walletId}}" th:object="${operation}" method="post">
+    <label>Тип операции:</label>
+    <select th:field="*{operationType}">
+        <option value="DEPOSIT">Пополнить</option>
+        <option value="WITHDRAW">Снять</option>
+    </select>
+    <label>Сумма:</label>
+    <input type="number" th:field="*{amount}" step="0.01"/>
+    <button type="submit">Выполнить</button>
+</form>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+<a href="/wallets">Назад к списку кошельков</a>
+</body>
+</html>

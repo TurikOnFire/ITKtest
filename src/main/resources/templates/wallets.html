@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Wallets</title>
+</head>
+<body>
+<h1>Wallets</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Balance</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="wallet : ${wallets}">
+        <td th:text="${wallet.id}"></td>
+        <td th:text="${wallet.balance}"></td>
+        <td>
+            <a th:href="@{/{id}(id=${wallet.id})}">Open</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

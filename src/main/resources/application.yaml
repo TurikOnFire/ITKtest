@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: ITKtest
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:5433/${DB_NAME:postgres}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+  thymeleaf:
+    cache: false
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/changelog-master.yaml
+  logging:
+    level:
+      org.springframework.security: DEBUG

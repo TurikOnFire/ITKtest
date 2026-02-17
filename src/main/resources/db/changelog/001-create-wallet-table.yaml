@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0
+      author: dev
+      changes:
+        - sql:
+            sql: CREATE EXTENSION IF NOT EXISTS pgcrypto;
+  - changeSet:
+      id: 1
+      author: dev
+      changes:
+        - createTable:
+            tableName: wallets
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: balance
+                  type: numeric(19,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+  - changeSet:
+      id: 2
+      author: dev
+      changes:
+        - insert:
+            tableName: wallets
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: balance
+                  valueNumeric: 1000.00
+              - column:
+                  name: version
+                  valueNumeric: 0
